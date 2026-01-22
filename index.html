@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninjago - Site Interactif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #00CED1 0%, #00BFFF 50%, #87CEEB 100%);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Images Ninjago disposées autour */
+        .ninja-image {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .ninja-image:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Positionnement des images autour de l'interface */
+        .ninja-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .ninja-2 { top: 10%; right: 5%; animation-delay: 0.5s; }
+        .ninja-3 { top: 50%; left: 2%; transform: translateY(-50%); animation-delay: 1s; }
+        .ninja-4 { top: 50%; right: 2%; transform: translateY(-50%); animation-delay: 1.5s; }
+        .ninja-5 { bottom: 10%; left: 5%; animation-delay: 2s; }
+        .ninja-6 { bottom: 10%; right: 5%; animation-delay: 2.5s; }
+        .ninja-7 { top: 25%; left: 15%; animation-delay: 0.3s; }
+        .ninja-8 { top: 25%; right: 15%; animation-delay: 0.8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Contenu principal */
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 80px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            position: relative;
+            max-width: 500px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .title {
+            font-size: 3em;
+            color: #2C3E50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* Bouton interactif */
+        .interactive-button {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .interactive-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .interactive-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.6);
+        }
+
+        .interactive-button:hover:before {
+            left: 100%;
+        }
+
+        .interactive-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        /* Effets de particules */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particle-float 4s ease-in-out infinite;
+        }
+
+        @keyframes particle-float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Logo Ninjago */
+        .ninja-logo {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .ninja-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .main-container {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+            
+            .title {
+                font-size: 2em;
+            }
+            
+            .ninja-1, .ninja-2, .ninja-5, .ninja-6 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Images Ninjago autour de l'interface -->
+    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=150&h=150&fit=crop&crop=face" alt="Ninja 1" class="ninja-image ninja-1">
+    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&h=150&fit=crop&crop=face" alt="Ninja 2" class="ninja-image ninja-2">
+    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=150&h=150&fit=crop&crop=face" alt="Ninja 3" class="ninja-image ninja-3">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=150&h=150&fit=crop&crop=face" alt="Ninja 4" class="ninja-image ninja-4">
+    <img src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=150&h=150&fit=crop&crop=face" alt="Ninja 5" class="ninja-image ninja-5">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Ninja 6" class="ninja-image ninja-6">
+    <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=150&h=150&fit=crop&crop=face" alt="Ninja 7" class="ninja-image ninja-7">
+    <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=150&h=150&fit=crop&crop=face" alt="Ninja 8" class="ninja-image ninja-8">
+
+    <!-- Contenu principal -->
+    <div class="main-container">
+        <div class="ninja-logo">🥷</div>
+        <h1 class="title">Ninjago</h1>
+        <p class="subtitle">
+            Bienvenue dans l'univers des ninjas !<br>
+            Prépare-toi pour une aventure épique
+        </p>
+        <a href="https://youtu.be/dQw4w9WgXcQ?si=ocpoWWvPsEPCg_HG" 
+           target="_blank" 
+           class="interactive-button"
+           onclick="handleButtonClick(event)">
+            Clique ici
+        </a>
+    </div>
+
+    <!-- Particules flottantes -->
+    <div id="particles"></div>
+
+    <script>
+        // Créer des particules flottantes
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Taille aléatoire
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Position aléatoire
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.bottom = '-10px';
+                
+                // Délai d'animation aléatoire
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Gérer le clic sur le bouton
+        function handleButtonClick(event) {
+            // Effet sonore simulé (visuel)
+            const button = event.target;
+            button.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                button.style.transform = '';
+            }, 200);
+            
+            // Créer une explosion de particules
+            createExplosion(event.clientX, event.clientY);
+        }
+
+        // Créer une explosion de particules au clic
+        function createExplosion(x, y) {
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.width = '8px';
+                particle.style.height = '8px';
+                particle.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '1000';
+                
+                document.body.appendChild(particle);
+                
+                const angle = (Math.PI * 2 * i) / 15;
+                const velocity = Math.random() * 200 + 100;
+                const lifetime = Math.random() * 1000 + 500;
+                
+                particle.animate([
+                    { 
+                        transform: 'translate(0, 0) scale(1)',
+                        opacity: 1
+                    },
+                    { 
+                        transform: `translate(${Math.cos(angle) * velocity}px, ${Math.sin(angle) * velocity}px) scale(0)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: lifetime,
+                    easing: 'ease-out'
+                }).onfinish = () => particle.remove();
+            }
+        }
+
+        // Initialiser les particules au chargement
+        window.addEventListener('load', () => {
+            createParticles();
+            
+            // Recréer les particules périodiquement
+            setInterval(createParticles, 8000);
+        });
+
+        // Effet parallaxe au mouvement de la souris
+        document.addEventListener('mousemove', (e) => {
+            const images = document.querySelectorAll('.ninja-image');
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            images.forEach((img, index) => {
+                const speed = (index + 1) * 0.5;
+                img.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
